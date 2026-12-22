@@ -60,10 +60,12 @@ jobs:
     - run: ls -lrt ui/projects/ngssm-regex-tools/assets
     - uses: actions/setup-node@v6
       with:
-        node-version: '24.x'
+        node-version: '26.x'
         cache: 'npm'
         cache-dependency-path: 'ui/package-lock.json'
     - run: cd ui && npm ci
+    - name: Install Playwright Chromium
+      run: cd ui && npx playwright install chromium
     - run: cd ui && npm run build:ci
     - run: cd ui && npm run build
     - run: cd ui && npm run test:ci

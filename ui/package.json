@@ -9,7 +9,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "build:regex-tools": "ng build --project=ngssm-regex-tools --configuration=production",
-    "test:regex-tools": "ng test --no-watch --browsers=ChromeHeadless --project=ngssm-regex-tools --code-coverage",
+    "test:regex-tools": "ng test --no-watch --project=ngssm-regex-tools --coverage",
     "build:ci": "npm run build:regex-tools",
     "test:ci": "npm run test:regex-tools"
   },
@@ -37,23 +37,18 @@
     "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
     "@eslint/js": "10.0.1",
-    "@types/jasmine": "6.0.0",
     "@types/luxon": "3.7.6",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "angular-eslint": "22.9.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
-    "istanbul-lib-instrument": "6.0.3",
-    "jasmine-core": "6.3.0",
-    "karma": "6.4.4",
-    "karma-chrome-launcher": "3.2.0",
-    "karma-coverage": "2.2.1",
-    "karma-jasmine": "5.1.0",
-    "karma-jasmine-html-reporter": "2.3.0",
-    "karma-junit-reporter": "2.0.1",
+    "jsdom": "^27.0.0",
     "ng-packagr": "22.3.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
   }
 }
