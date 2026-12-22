@@ -17,7 +17,7 @@ After building your library with `ng build ngssm-regex-tools`, go to the dist fo
 
 ## Running unit tests
 
-Run `ng test ngssm-regex-tools` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `ng test ngssm-regex-tools` to execute the unit tests via [Vitest](https://vitest.dev).
 
 ## Further help
 

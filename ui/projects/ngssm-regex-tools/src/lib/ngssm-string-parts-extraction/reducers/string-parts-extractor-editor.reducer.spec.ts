@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { Action, State } from 'ngssm-store';
 
 import {
@@ -161,7 +162,7 @@ describe('StringPartsExtractorEditorReducer', () => {
     });
 
     it(`should not modify the parts state property when new expression is not valid`, () => {
-      spyOn(regexToolsService, 'validateRegex').and.returnValue({
+      vi.spyOn(regexToolsService, 'validateRegex').mockReturnValue({
         isValid: false
       });
 
@@ -176,13 +177,13 @@ describe('StringPartsExtractorEditorReducer', () => {
       const action = new UpdateExpressionAction('new');
 
       beforeEach(() => {
-        spyOn(regexToolsService, 'validateRegex').and.returnValue({
+        vi.spyOn(regexToolsService, 'validateRegex').mockReturnValue({
           isValid: true
         });
       });
 
       it(`should not modify the parts state property when expression has no group`, () => {
-        spyOn(regexToolsService, 'getGroupNames').and.returnValue([]);
+        vi.spyOn(regexToolsService, 'getGroupNames').mockReturnValue([]);
 
         const updatedState = reducer.updateState(state, action);
 
@@ -190,7 +191,7 @@ describe('StringPartsExtractorEditorReducer', () => {
       });
 
       it(`should remove part from state when part is no more in expression`, () => {
-        spyOn(regexToolsService, 'getGroupNames').and.returnValue(['date']);
+        vi.spyOn(regexToolsService, 'getGroupNames').mockReturnValue(['date']);
 
         const updatedState = reducer.updateState(state, action);
 
@@ -204,7 +205,7 @@ describe('StringPartsExtractorEditorReducer', () => {
       });
 
       it(`should add part into state when part is new in expression`, () => {
-        spyOn(regexToolsService, 'getGroupNames').and.returnValue(['code', 'label', 'date']);
+        vi.spyOn(regexToolsService, 'getGroupNames').mockReturnValue(['code', 'label', 'date']);
 
         const updatedState = reducer.updateState(state, action);
 
@@ -229,7 +230,7 @@ describe('StringPartsExtractorEditorReducer', () => {
     });
 
     it(`should update the validationResult state property with the result returned by the service`, () => {
-      spyOn(regexToolsService, 'validateStringPartsExtractor').and.returnValue({
+      vi.spyOn(regexToolsService, 'validateStringPartsExtractor').mockReturnValue({
         isValid: false,
         errors: {
           expression: ['wrong']
@@ -249,7 +250,7 @@ describe('StringPartsExtractorEditorReducer', () => {
     });
 
     it(`should update the expressionError state property with the result returned by the service`, () => {
-      spyOn(regexToolsService, 'validateStringPartsExtractor').and.returnValue({
+      vi.spyOn(regexToolsService, 'validateStringPartsExtractor').mockReturnValue({
         isValid: false,
         errors: {
           expression: ['wrong']
@@ -329,7 +330,7 @@ describe('StringPartsExtractorEditorReducer', () => {
     });
 
     it(`should update the validationResult state property with the result returned by the service`, () => {
-      spyOn(regexToolsService, 'validateStringPartsExtractor').and.returnValue({
+      vi.spyOn(regexToolsService, 'validateStringPartsExtractor').mockReturnValue({
         isValid: false,
         errors: {
           expression: ['wrong']
@@ -353,7 +354,7 @@ describe('StringPartsExtractorEditorReducer', () => {
     });
 
     it(`should update the expressionError state property with the result returned by the service`, () => {
-      spyOn(regexToolsService, 'validateStringPartsExtractor').and.returnValue({
+      vi.spyOn(regexToolsService, 'validateStringPartsExtractor').mockReturnValue({
         isValid: false,
         errors: {
           expression: ['wrong']

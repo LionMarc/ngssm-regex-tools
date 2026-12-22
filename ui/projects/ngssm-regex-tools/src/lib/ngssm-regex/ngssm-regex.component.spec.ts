@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatButtonHarness } from '@angular/material/button/testing';
@@ -38,7 +39,7 @@ describe('NgssmRegexComponent', () => {
     fixture.nativeElement.style['min-height'] = '200px';
     loader = TestbedHarnessEnvironment.loader(fixture);
     const regexToolsService = TestBed.inject(RegexToolsService);
-    spyOn(regexToolsService, 'validateRegex').and.callFake(() => {
+    vi.spyOn(regexToolsService, 'validateRegex').mockImplementation(() => {
       // Mock implementation: returns valid for any input
       return { isValid: true } as RegexValidationResult;
     });
@@ -71,7 +72,7 @@ describe('NgssmRegexComponent', () => {
 
     const element = await loader.getHarness(MatButtonHarness.with({ selector: '#toggleButton' }));
 
-    expect(await element.isDisabled()).toBeTrue();
+    expect(await element.isDisabled()).toBe(true);
   });
 
   it(`should be able to click on the toggle button when control is enabled`, async () => {
@@ -81,7 +82,7 @@ describe('NgssmRegexComponent', () => {
 
     const element = await loader.getHarness(MatButtonHarness.with({ selector: '#toggleButton' }));
 
-    expect(await element.isDisabled()).toBeFalse();
+    expect(await element.isDisabled()).toBe(false);
   });
 
   it(`should not notify change when input form control is reset to the same value as the one in the control`, async () => {
@@ -97,6 +98,6 @@ describe('NgssmRegexComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(called).toBeFalse();
+    expect(called).toBe(false);
   });
 });
