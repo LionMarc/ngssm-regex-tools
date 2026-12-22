@@ -138,9 +138,22 @@
       "prefix": "ngssm",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/ngssm-regex-tools/ng-package.json"
+            "tsConfig": "projects/ngssm-regex-tools/tsconfig.lib.prod.json",
+            "outputPath": "dist/ngssm-regex-tools",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/ngssm-regex-tools/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/ngssm-regex-tools/assets",
+                "output": "assets"
+              }
+            ]
           },
           "configurations": {
             "production": {
